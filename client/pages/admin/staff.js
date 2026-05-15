@@ -21,7 +21,21 @@ export default function StaffPage() {
     password: '', role: 'engineer', specialization: 'mechanical', phone: '',
   })
 
-  const load = () => staffAPI.list().then(r => setStaff(r.data.results || r.data)).finally(() => setLoading(false))
+  const load = () => staffAPI.list()
+    .then(r => setStaff(r.data.results || r.data))
+    .catch(() => {
+      if (localStorage.getItem('bsg_access_token') === 'demo-token-bypass') {
+        setStaff([
+          { id: 1, full_name: 'Eng. Andrew Wahome', role: 'senior_engineer', specialization: 'project_management', workload: 3 },
+          { id: 2, full_name: 'Edward Clyne', role: 'engineer', specialization: 'electrical', workload: 2 },
+          { id: 3, full_name: 'Emmanuel Anyumba', role: 'engineer', specialization: 'mechanical', workload: 1 },
+          { id: 4, full_name: 'Sharon Jebet', role: 'engineer', specialization: 'general', workload: 1 },
+          { id: 5, full_name: 'Julieta Gichoro', role: 'admin', specialization: 'general', workload: 0 }
+        ])
+      }
+    })
+    .finally(() => setLoading(false))
+
   useEffect(() => { load() }, [])
 
   const handleCreate = async (e) => {

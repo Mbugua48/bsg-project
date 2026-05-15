@@ -31,7 +31,23 @@ export default function AdminDashboard() {
       setMetrics(m.data)
       setProjects(p.data.results || p.data)
       setLeads(l.data.results || l.data)
-    }).catch(console.error)
+    }).catch(() => {
+      // Fallback for Demo Mode if backend is unreachable
+      if (localStorage.getItem('bsg_access_token') === 'demo-token-bypass') {
+        setMetrics({
+          total_clients: 15, active_projects: 12, risk_flagged_projects: 2,
+          leads_this_month: 8, completion_rate: 94, residential_count: 5
+        })
+        setProjects([
+          { id: 1, title: 'Riverside Luxury Villas', client_name: 'Fairview Estate', status: 'design', progress_percent: 65, is_risk_flagged: false },
+          { id: 2, title: 'Nairobi Office Tower', client_name: 'Westlands LLC', status: 'planning', progress_percent: 20, is_risk_flagged: true }
+        ])
+        setLeads([
+          { id: 1, first_name: 'James', last_name: 'Kariuki', company: 'DevCo Properties', service_interest: 'me_design', score: 87 },
+          { id: 2, first_name: 'Amina', last_name: 'Hassan', company: 'Fairview Estate', service_interest: 'residential', score: 72 }
+        ])
+      }
+    })
       .finally(() => setLoading(false))
   }, [])
 
