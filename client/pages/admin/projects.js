@@ -165,15 +165,16 @@ export default function Projects() {
         <div className="text-center py-20 text-gray-400">Loading projects...</div> 
       ) : (
         <>
-        <div className="mb-6 flex justify-between items-center">
+        <div className="mb-6 flex flex-col sm:flex-row justify-between items-start sm:items-center gap-4">
           <p className="text-gray-500 text-sm">{totalCount} projects found</p>
           <input
             type="text"
             placeholder="Search projects by name or client..."
-            className="w-64 p-2 bg-gray-50 rounded-xl border border-gray-100 focus:bg-white focus:border-[#FF8C00] outline-none transition-all text-sm"
+            className="w-full sm:w-64 p-2 bg-gray-50 rounded-xl border border-gray-100 focus:bg-white focus:border-[#FF8C00] outline-none transition-all text-sm"
             value={searchTerm} onChange={e => setSearchTerm(e.target.value)} />
         </div>
         <div className="bg-white rounded-2xl border border-gray-100 shadow-sm overflow-hidden">
+          <div className="overflow-x-auto">
           <table className="w-full text-left text-sm">
             <thead className="bg-gray-50 border-b border-gray-100">
               <tr className="text-[10px] font-black uppercase text-gray-400 tracking-widest">
@@ -210,6 +211,7 @@ export default function Projects() {
               ))}
             </tbody>
           </table>
+          </div>
 
           {/* Pagination Controls */}
           <div className="bg-gray-50/50 px-6 py-4 flex items-center justify-between border-t border-gray-50">

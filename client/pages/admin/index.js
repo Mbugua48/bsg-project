@@ -117,6 +117,7 @@ export default function AdminDashboard() {
               <h3 className="font-display font-bold text-base" style={{ color: '#FF8C00' }}>Active Projects</h3>
               <a href="/admin/projects" className="text-xs text-orange-600 hover:underline">View all →</a>
             </div>
+            <div className="overflow-x-auto">
             <table className="bsg-table">
               <thead><tr><th>Project</th><th>Status</th><th>Progress</th></tr></thead>
               <tbody>
@@ -140,6 +141,7 @@ export default function AdminDashboard() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
 
           {/* Recent Leads */}
@@ -148,6 +150,7 @@ export default function AdminDashboard() {
               <h3 className="font-display font-bold text-base" style={{ color: '#0D3B6E' }}>Recent Leads</h3>
               <a href="/admin/leads" className="text-xs text-blue-600 hover:underline">View all →</a>
             </div>
+            <div className="overflow-x-auto">
             <table className="bsg-table">
               <thead><tr><th>Contact</th><th>Service</th><th>Score</th></tr></thead>
               <tbody>
@@ -166,6 +169,7 @@ export default function AdminDashboard() {
                 ))}
               </tbody>
             </table>
+            </div>
           </div>
         </div>
       </AdminLayout>

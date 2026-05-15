@@ -30,6 +30,7 @@ export default function Home() {
   const [submitted, setSubmitted] = useState(false)
   const [currentImageIndex, setCurrentImageIndex] = useState(0)
   const [isTooltipDismissed, setIsTooltipDismissed] = useState(false)
+  const [isMenuOpen, setIsMenuOpen] = useState(false)
 
   const WHATSAPP_URL = "https://wa.me/254722297830?text=Hello%20BSG,%20I%20would%20like%20to%20enquire%20about%20your%20engineering%20services."
   const TEL_URL = "tel:+254722297830"
@@ -78,17 +79,40 @@ export default function Home() {
               </a>
             ))}
           </div>
-          <div className="flex items-center gap-3">
+          <div className="flex items-center gap-2 md:gap-3">
             <Link href="/auth/login" className="text-white hover:text-white/80 text-sm font-bold px-3 py-2 transition-all">
               Staff Login
             </Link>
             <a href="#contact"
               style={{ background: '#FF8C00' }}
-              className="text-white text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+              className="hidden sm:block text-white text-sm font-semibold px-4 py-2 rounded-lg hover:opacity-90 transition-opacity">
+              Get a Quote
+            </a>
+            {/* Mobile Menu Button */}
+            <button 
+              onClick={() => setIsMenuOpen(!isMenuOpen)}
+              className="md:hidden text-white p-2"
+            >
+              {isMenuOpen ? '✕' : '☰'}
+            </button>
+          </div>
+        </div>
+
+        {/* Mobile Dropdown Menu */}
+        {isMenuOpen && (
+          <div className="md:hidden bg-[#FF8C00] border-t border-white/10 px-6 py-4 flex flex-col gap-4 animate-in slide-in-from-top duration-300">
+            {['Services', 'About', 'Projects'].map(l => (
+              <a key={l} href={`#${l.toLowerCase()}`} onClick={() => setIsMenuOpen(false)}
+                className="text-white font-bold text-lg">
+                {l}
+              </a>
+            ))}
+            <a href="#contact" onClick={() => setIsMenuOpen(false)}
+              className="bg-white text-[#FF8C00] text-center font-bold py-3 rounded-xl">
               Get a Quote
             </a>
           </div>
-        </div>
+        )}
       </nav>
 
       {/* HERO WITH IMAGE BLEND */}
@@ -123,7 +147,7 @@ export default function Home() {
               Our Services
             </a>
           </div>
-          <div className="flex gap-12 justify-center mt-16 flex-wrap">
+          <div className="grid grid-cols-2 md:flex md:gap-12 justify-center mt-12 md:mt-16 gap-8">
             {STATS.map(s => (
               <div key={s.label} className="text-center">
                 <div className="font-display font-black text-4xl text-white">{s.num}</div>
