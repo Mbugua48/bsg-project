@@ -142,19 +142,19 @@ export default function Projects() {
 
   return (
     <AdminLayout title="Projects">
-      <div className="flex justify-between items-center mb-8">
+      <div className="flex flex-col md:flex-row justify-between items-start md:items-center gap-4 mb-8">
         <p className="text-gray-500 text-sm">Track and manage all active engineering projects.</p>
-        <div className="flex gap-3">
+        <div className="flex gap-3 w-full md:w-auto">
           <button 
             onClick={handleExport}
             disabled={projects.length === 0}
-            className="bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-xl font-bold hover:bg-gray-50 transition-all disabled:opacity-50 flex items-center gap-2"
+            className="flex-1 md:flex-none bg-white text-gray-600 border border-gray-200 px-5 py-2.5 rounded-xl font-bold hover:bg-gray-50 transition-all disabled:opacity-50 flex items-center justify-center gap-2"
           >
             <span>📊</span> Export to Excel
           </button>
           <button 
             onClick={() => setShowModal(true)}
-            className="bg-[#FF8C00] text-white px-5 py-2.5 rounded-xl font-bold hover:shadow-lg transition-all"
+            className="flex-1 md:flex-none bg-[#FF8C00] text-white px-5 py-2.5 rounded-xl font-bold hover:shadow-lg transition-all"
           >
             + Add Project
           </button>

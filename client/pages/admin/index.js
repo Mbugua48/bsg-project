@@ -71,13 +71,13 @@ export default function AdminDashboard() {
       <Head><title>Dashboard — BSG Admin</title></Head>
       <AdminLayout title="Dashboard">
 
-        {/* Metric Cards */}
-        <div className="grid grid-cols-2 lg:grid-cols-4 gap-4 mb-6">
+        {/* Full-width Metric Cards */}
+        <div className="grid grid-cols-1 sm:grid-cols-2 xl:grid-cols-4 gap-4 mb-6">
           {METRIC_CARDS.map(c => (
-            <div key={c.label} className="bsg-card">
+            <div key={c.label} className="bsg-card flex flex-col justify-between min-h-[140px]">
               <div className="text-xl mb-2">{c.icon}</div>
               <div className="font-display font-bold text-3xl" style={{ color: '#FF8C00' }}>{c.val}</div>
-              <div className="text-gray-400 text-xs mt-1">{c.label}</div>
+              <div className="text-gray-500 text-xs font-bold uppercase tracking-wider mt-1">{c.label}</div>
               <div className={`text-xs font-semibold mt-2 inline-block px-2 py-0.5 rounded ${c.warn ? 'bg-orange-50 text-orange-600' : 'bg-green-50 text-green-700'}`}>
                 {c.badge}
               </div>
@@ -124,7 +124,7 @@ export default function AdminDashboard() {
                 {projects.filter(p => p.status !== 'completed').slice(0, 5).map(p => (
                   <tr key={p.id}>
                     <td>
-                      <div className="font-semibold text-xs text-gray-700 truncate max-w-[140px]">{p.title}</div>
+                      <div className="font-semibold text-xs text-gray-700 truncate max-w-[180px] lg:max-w-none">{p.title}</div>
                       <div className="text-gray-400 text-xs">{p.client_name}</div>
                     </td>
                     <td>

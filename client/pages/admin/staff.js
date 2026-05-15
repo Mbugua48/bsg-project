@@ -69,7 +69,7 @@ export default function StaffPage() {
         </div>
 
         {loading ? <p className="text-gray-400 text-sm py-4">Loading...</p> : (
-          <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 xl:grid-cols-4 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 xl:grid-cols-3 2xl:grid-cols-4 gap-4">
             {staff.map(s => (
               <div key={s.id} className="bsg-card flex flex-col items-center text-center gap-2">
                 <div className="w-12 h-12 rounded-full flex items-center justify-center font-display font-bold text-base"
